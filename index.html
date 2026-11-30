@@ -364,57 +364,16 @@
     .card-number { position: absolute; right: 14px; top: 12px; font: 400 1.1rem/1 var(--marker); }
 
     .making { background: var(--terracotta); }
-    .making-grid { display: grid; grid-template-columns: .8fr 1fr .7fr; align-items: center; gap: 42px; }
-    /* Foto da seção, na mesma moldura arredondada e assimétrica da foto do contato */
-    .making-photo { position: relative; margin: 0; overflow: hidden; background: var(--burgundy); border: 3px solid var(--ink); border-radius: 26px 70px 30px 62px; box-shadow: 8px 9px 0 var(--ink); transform: rotate(-2deg); transition: transform .25s ease, box-shadow .25s ease; }
-    .making-photo:hover { transform: translateY(-5px) rotate(.5deg); box-shadow: 10px 14px 0 var(--burgundy); }
+    .making-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 56px; }
+    /* Foto com a frase "a arte acontece por inteiro" correndo em volta da moldura */
+    .making-art { position: relative; width: min(100%, 420px); aspect-ratio: 400 / 520; margin: 0; justify-self: center; transform: rotate(-2deg); }
+    .making-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .making-ring text { font: 400 21px/1 var(--marker); fill: var(--white); letter-spacing: .03em; }
+    .making-ring .star { fill: var(--burgundy); }
+    .making-art .making-photo { position: absolute; inset: 7.7% 10%; overflow: hidden; background: var(--burgundy); border: 3px solid var(--ink); border-radius: 26px 70px 30px 62px; box-shadow: 6px 7px 0 var(--ink); transition: transform .25s ease, box-shadow .25s ease; }
+    .making-photo:hover { transform: translateY(-4px) rotate(1.5deg); box-shadow: 8px 10px 0 var(--burgundy); }
     .making-photo::before { content: ""; position: absolute; z-index: 1; inset: 11px; pointer-events: none; border: 1px dashed rgba(255,253,247,.75); border-radius: 18px 56px 22px 48px; }
-    .making-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 35%; }
-    .making-art { position: relative; }
-    .making-sticker {
-      min-height: 280px;
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      padding: 30px;
-      transform: rotate(3deg);
-      color: var(--white);
-      background: var(--burgundy);
-      border: 3px solid var(--ink);
-      box-shadow: 8px 8px 0 var(--ink);
-      font: 400 clamp(2rem, 5vw, 4rem)/1 var(--display);
-      text-align: center;
-      transition: transform .35s ease, box-shadow .35s ease;
-    }
-    .making-art:hover .making-sticker { transform: rotate(0) scale(1.03); box-shadow: 13px 13px 0 var(--ink); }
-    /* Holofote que passeia pelo fundo, como luz de palco */
-    .making-sticker::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      pointer-events: none;
-      background: radial-gradient(circle, rgba(255, 253, 247, .3) 0, rgba(255, 253, 247, .1) 20%, transparent 38%);
-      animation: spotlight 7s ease-in-out infinite alternate;
-    }
-    @keyframes spotlight {
-      0% { transform: translate(-28%, -12%); }
-      50% { transform: translate(8%, 16%); }
-      100% { transform: translate(28%, -10%); }
-    }
-    .making-text { position: relative; z-index: 1; display: grid; }
-    .making-line { display: block; }
-    .making-line:nth-child(2) { color: #f2b49c; }
-    .making-art.is-visible .making-line { animation: stamp .55s cubic-bezier(.3, 1.6, .5, 1) backwards; }
-    .making-art.is-visible .making-line:nth-child(2) { animation-delay: .25s; }
-    .making-art.is-visible .making-line:nth-child(3) { animation-delay: .5s; }
-    @keyframes stamp { from { opacity: 0; transform: scale(1.8) rotate(-8deg); } }
-    .making-star { display: inline-block; color: var(--terracotta); animation: star-spin 6s linear infinite; }
-    @keyframes star-spin { to { transform: rotate(360deg); } }
-    /* Selo com texto girando em círculo */
-    .making-badge { position: absolute; z-index: 2; top: -48px; left: -40px; width: 124px; height: 124px; filter: drop-shadow(4px 4px 0 var(--ink)); }
-    .making-badge svg { width: 100%; height: 100%; animation: star-spin 18s linear infinite; }
-    .making-badge text { font: 400 13px/1 var(--marker); fill: var(--ink); }
+    .making-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
     .making-copy h2 { margin-bottom: 20px; }
     .making-copy p { max-width: 620px; font-size: 1.15rem; }
 
@@ -518,10 +477,6 @@
       .hero-grid { grid-template-columns: 1fr .82fr; gap: 28px; }
       .photo-placeholder { min-height: 410px; }
       .training-list { grid-template-columns: repeat(2, 1fr); }
-      /* Produção & criação: quadro e foto lado a lado, texto embaixo */
-      .making-grid { grid-template-columns: 1fr 1fr; }
-      .making-copy { grid-column: 1 / -1; grid-row: 2; }
-      .making-photo { width: min(100%, 300px); justify-self: center; }
       .nav-links { gap: 13px; }
       .nav-links a { font-size: .88rem; }
     }
@@ -599,14 +554,12 @@
       /* Produção & criação compacto: quadro menor e texto mais enxuto */
       .making { padding: 56px 0 60px; }
       .making-grid { gap: 26px; }
-      .making-art { width: 82%; justify-self: center; margin-top: 22px; }
-      .making-sticker { min-height: 0; padding: 26px 18px; font-size: 1.85rem; box-shadow: 5px 5px 0 var(--ink); }
-      .making-badge { top: -30px; left: -26px; width: 74px; height: 74px; }
+      .making-art { width: min(78%, 320px); margin-top: 10px; }
+      .making-ring text { font-size: 23px; }
       .making-copy { text-align: center; }
       .making-copy h2 { margin-bottom: 10px; font-size: 2.2rem; }
       .making-copy p { margin-bottom: 18px; font-size: 1rem; line-height: 1.55; }
-      .making-copy { grid-column: auto; grid-row: auto; }
-      .making-photo { width: 62%; border-radius: 20px 48px 22px 44px; box-shadow: 6px 7px 0 var(--ink); }
+      .making-photo { border-radius: 20px 48px 22px 44px; }
       .making-photo::before { border-radius: 12px 36px 14px 32px; }
       /* Contato: foto menor no centro e os três canais como selos nos cantos dela */
       .contact-grid { grid-template-columns: 1fr 1fr; gap: 0; }
@@ -747,32 +700,22 @@
 
     <section class="section making" id="criacao" aria-labelledby="making-title">
       <div class="wrap making-grid">
-        <div class="making-art reveal" aria-hidden="true">
-          <div class="making-sticker">
-            <span class="making-text">
-              <span class="making-line">A arte</span>
-              <span class="making-line">acontece</span>
-              <span class="making-line">por inteiro <span class="making-star">✳&#xFE0E;</span></span>
-            </span>
+        <figure class="making-art reveal">
+          <svg class="making-ring" viewBox="0 0 400 520" aria-hidden="true">
+            <defs><path id="making-path" d="M70,20 H330 A50,50 0 0 1 380,70 V450 A50,50 0 0 1 330,500 H70 A50,50 0 0 1 20,450 V70 A50,50 0 0 1 70,20 H330 A50,50 0 0 1 380,70 V450 A50,50 0 0 1 330,500 H70 A50,50 0 0 1 20,450 V70 A50,50 0 0 1 70,20"></path></defs>
+            <text dominant-baseline="central"><textPath href="#making-path" textLength="1594" lengthAdjust="spacing">a arte acontece por inteiro <tspan class="star">✳&#xFE0E;</tspan> a arte acontece por inteiro <tspan class="star">✳&#xFE0E;</tspan> a arte acontece por inteiro <tspan class="star">✳&#xFE0E;</tspan> a arte acontece por inteiro <tspan class="star">✳&#xFE0E;</tspan> <animate attributeName="startOffset" from="0" to="1594" dur="45s" repeatCount="indefinite"></animate></textPath></text>
+          </svg>
+          <div class="making-photo shine-target">
+            <img src="assets/walquiria-criacao.jpg" width="800" height="1200" loading="lazy" alt="Walquíria Meireles rindo de olho fechado, com maquiagem vermelha e verde com strass, batom vermelho e roupa verde de paetês, sobre fundo escuro">
           </div>
-          <div class="making-badge">
-            <svg viewBox="0 0 124 124">
-              <defs><path id="badge-circle" d="M62,62 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"></path></defs>
-              <circle cx="62" cy="62" r="59" fill="#f4efe6" stroke="#171515" stroke-width="2.5"></circle>
-              <text><textPath href="#badge-circle" textLength="278" lengthAdjust="spacingAndGlyphs">bastidores ✳&#xFE0E; produção ✳&#xFE0E; criação ✳&#xFE0E; cena ✳&#xFE0E;</textPath></text>
-              <text x="62" y="73" text-anchor="middle" style="font-size: 30px; fill: #742d3d">✦</text>
-            </svg>
-          </div>
-        </div>
+          <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".making-ring animate").forEach(function (a) { a.remove(); });</script>
+        </figure>
         <div class="making-copy reveal">
           <p class="eyebrow">Dentro e fora da cena</p>
           <h2 id="making-title">Produção & criação</h2>
           <p>Também me sinto à vontade nos bastidores. Gosto de produção e de fazer a cena acontecer por trás dela. Estou aberta a novos palcos, projetos e colaborações.</p>
           <a class="button secondary" href="#contato">Vamos conversar</a>
         </div>
-        <figure class="making-photo reveal shine-target">
-          <img src="assets/walquiria-criacao.jpg" width="800" height="1200" loading="lazy" alt="Walquíria Meireles rindo de olho fechado, com maquiagem vermelha e verde com strass, batom vermelho e roupa verde de paetês, sobre fundo escuro">
-        </figure>
       </div>
     </section>
 

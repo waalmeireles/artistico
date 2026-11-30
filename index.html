@@ -41,7 +41,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; }
     body {
       margin: 0;
       color: var(--ink);
@@ -54,7 +54,7 @@
     }
     a { color: inherit; }
     button, input, textarea { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
+    button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     :focus-visible { outline: 4px solid var(--terracotta); outline-offset: 4px; }
     img { display: block; max-width: 100%; }
     .wrap { width: min(var(--page-width), calc(100% - 40px)); margin-inline: auto; }

@@ -364,7 +364,12 @@
     .card-number { position: absolute; right: 14px; top: 12px; font: 400 1.1rem/1 var(--marker); }
 
     .making { background: var(--terracotta); }
-    .making-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 42px; }
+    .making-grid { display: grid; grid-template-columns: .8fr 1fr .7fr; align-items: center; gap: 42px; }
+    /* Foto da seção, na mesma moldura arredondada e assimétrica da foto do contato */
+    .making-photo { position: relative; margin: 0; overflow: hidden; background: var(--burgundy); border: 3px solid var(--ink); border-radius: 26px 70px 30px 62px; box-shadow: 8px 9px 0 var(--ink); transform: rotate(-2deg); transition: transform .25s ease, box-shadow .25s ease; }
+    .making-photo:hover { transform: translateY(-5px) rotate(.5deg); box-shadow: 10px 14px 0 var(--burgundy); }
+    .making-photo::before { content: ""; position: absolute; z-index: 1; inset: 11px; pointer-events: none; border: 1px dashed rgba(255,253,247,.75); border-radius: 18px 56px 22px 48px; }
+    .making-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 35%; }
     .making-art { position: relative; }
     .making-sticker {
       min-height: 280px;
@@ -513,6 +518,10 @@
       .hero-grid { grid-template-columns: 1fr .82fr; gap: 28px; }
       .photo-placeholder { min-height: 410px; }
       .training-list { grid-template-columns: repeat(2, 1fr); }
+      /* Produção & criação: quadro e foto lado a lado, texto embaixo */
+      .making-grid { grid-template-columns: 1fr 1fr; }
+      .making-copy { grid-column: 1 / -1; grid-row: 2; }
+      .making-photo { width: min(100%, 300px); justify-self: center; }
       .nav-links { gap: 13px; }
       .nav-links a { font-size: .88rem; }
     }
@@ -596,6 +605,9 @@
       .making-copy { text-align: center; }
       .making-copy h2 { margin-bottom: 10px; font-size: 2.2rem; }
       .making-copy p { margin-bottom: 18px; font-size: 1rem; line-height: 1.55; }
+      .making-copy { grid-column: auto; grid-row: auto; }
+      .making-photo { width: 62%; border-radius: 20px 48px 22px 44px; box-shadow: 6px 7px 0 var(--ink); }
+      .making-photo::before { border-radius: 12px 36px 14px 32px; }
       /* Contato: foto menor no centro e os três canais como selos nos cantos dela */
       .contact-grid { grid-template-columns: 1fr 1fr; gap: 0; }
       .contact-copy, .contact-links { display: contents; }
@@ -758,6 +770,9 @@
           <p>Também me sinto à vontade nos bastidores. Gosto de produção e de fazer a cena acontecer por trás dela. Estou aberta a novos palcos, projetos e colaborações.</p>
           <a class="button secondary" href="#contato">Vamos conversar</a>
         </div>
+        <figure class="making-photo reveal shine-target">
+          <img src="assets/walquiria-criacao.jpg" width="800" height="1200" loading="lazy" alt="Walquíria Meireles rindo de olho fechado, com maquiagem vermelha e verde com strass, batom vermelho e roupa verde de paetês, sobre fundo escuro">
+        </figure>
       </div>
     </section>
 

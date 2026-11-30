@@ -52,7 +52,7 @@ Transformar o antigo portfólio de UGC em um portfólio artístico para Walquír
 - Trabalhos sem foto aparecem como lista de títulos, sem caixas de imagem vazias. Trabalhos com `imagem` aparecem na grade de fotos.
 - Empresas sem nenhum registro ficam ocultas. Hoje é o caso da Entretenimento Go, que aparece sozinha assim que receber itens.
 - Performance foi organizada por empresa, em seções separadas:
-  - **Posers**: as 28 fotos antigas foram removidas a pedido da usuária. As fotos novas entram na ordem em que ela envia, cada card com o nome do evento (`titulo`) e a empresa. Até agora: 3 fotos do evento **Caixa Corporativo**, 3 do **BodyTech - Colônia de Férias**, 3 do **Conjunto Nacional - Dia das Crianças**, 3 do **Clube Naval - Ano Novo**, 3 do **Aniversário BodyTech**, 3 do **Base - Festa Junina CasaPark**, 3 do **Divulgação Porão do Rock nas ruas**, 2 do **Visit Brasil**, 1 do **SID** e 3 do **Prêmio Sebrae de Jornalismo**. No Aniversário BodyTech e na Festa Junina CasaPark, a foto da pasta `img` fica no meio, a pedido dela. A usuária avisou que as próximas fotos que mandar também serão da Posers.
+  - **Posers**: as 28 fotos antigas foram removidas a pedido da usuária. As fotos novas entram na ordem em que ela envia, cada card com o nome do evento (`titulo`) e a empresa. Até agora: 3 fotos do evento **Caixa Corporativo**, 3 do **BodyTech - Colônia de Férias**, 3 do **Conjunto Nacional - Dia das Crianças**, 3 do **Clube Naval - Ano Novo**, 3 do **Aniversário BodyTech**, 3 do **Base - Festa Junina CasaPark**, 3 do **Divulgação Porão do Rock nas ruas**, 2 do **Visit Brasil**, 1 do **SID** e 3 do **Prêmio Sebrae de Jornalismo**. A pedido dela, as do Prêmio Sebrae foram puxadas para a 3ª fileira (logo depois da BodyTech - Colônia de Férias); as demais seguem na ordem de envio. No Aniversário BodyTech e na Festa Junina CasaPark, a foto da pasta `img` fica no meio, a pedido dela. A usuária avisou que as próximas fotos que mandar também serão da Posers.
   - **Fantastic**: aparecem quatro registros/títulos que já estavam no portfólio, mas ainda sem fotos específicas.
   - **Entretenimento Go**: seção criada, aguardando fotos e informações de eventos.
 - Os cards de foto têm tamanho/proporção consistentes e molduras arredondadas assimétricas, com variações entre os cards. O enquadramento usa `object-fit: cover`.
@@ -65,6 +65,7 @@ Em `assets/`:
 - `walquiria-capa.jpg`: foto da capa.
 - `walquiria-sobre.jpg`: foto da seção “Sobre mim”.
 - `walquiria-contato.jpg`: foto da seção de contato.
+- `walquiria-criacao.jpg`: foto da seção “Produção & criação” (Dentro e fora da cena), em moldura no estilo da foto do contato.
 - `linguagem-teatro.jpg`: foto do card de Teatro.
 - `linguagem-circo.jpg`: foto do card de Circo.
 - `linguagem-performance.jpg`: foto do card de Performance.

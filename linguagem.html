@@ -217,7 +217,14 @@
     .carousel-count { padding: 3px 10px; color: var(--white); background: var(--burgundy); border: 2px solid var(--ink); border-radius: 999px; font: 400 .8rem/1.2 var(--marker); }
     .carousel-hint .swipe { animation: swipe-nudge 1.6s ease-in-out infinite; }
     @keyframes swipe-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-    @media (max-width: 760px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* Telas médias: continua com 3 fotos por fileira, só com espaços e textos menores */
+    @media (max-width: 760px) {
+      .work-grid { gap: 14px; }
+      .work-card { box-shadow: 4px 6px 0 var(--terracotta); }
+      .work-info { padding: 10px 12px; }
+      .work-info h3 { font-size: 1rem; }
+      .context { font-size: .8rem; }
+    }
     @media (max-width: 520px) {
       .wrap { width: min(100% - 30px, 1120px); }
       main { padding: 55px 0 70px; }
@@ -707,6 +714,21 @@
                 descricao: "Retrato de Walquíria Meireles caracterizada como ave azul, com expressão séria, penas listradas e maquiagem azul com brilhos"
               },
               {
+                imagem: "assets/posers/premio-sebrae-de-jornalismo-01.jpg",
+                titulo: "Prêmio Sebrae de Jornalismo",
+                descricao: "Retrato de Walquíria Meireles sorrindo, com maquiagem vermelha e verde com strass, batom vermelho e roupa verde de paetês, sobre fundo escuro"
+              },
+              {
+                imagem: "assets/posers/premio-sebrae-de-jornalismo-02.jpg",
+                titulo: "Prêmio Sebrae de Jornalismo",
+                descricao: "Walquíria Meireles sorrindo, com vestido verde de paetês, asas de folhas verdes e amarelas e cocar com frutos de guaraná, diante do painel azul do Prêmio Sebrae de Jornalismo"
+              },
+              {
+                imagem: "assets/posers/premio-sebrae-de-jornalismo-03.jpg",
+                titulo: "Prêmio Sebrae de Jornalismo",
+                descricao: "Walquíria Meireles de corpo inteiro, com vestido verde de paetês, asas de folhas verdes e amarelas, cocar de folhas e frutos de guaraná nos ombros, posando diante de um canteiro de plantas"
+              },
+              {
                 imagem: "assets/posers/conjunto-nacional-dia-das-criancas-01.jpg",
                 titulo: "Conjunto Nacional - Dia das Crianças",
                 descricao: "Walquíria Meireles, de chapéu cônico em espiral e saia rodada colorida, de mãos dadas com outros três artistas fantasiados no shopping"
@@ -795,21 +817,6 @@
                 imagem: "assets/posers/sid-01.jpg",
                 titulo: "SID",
                 descricao: "Walquíria Meireles com macacão azul estampado de pássaros e arranjo de tule azul, braços cruzados junto ao rosto, diante de um letreiro SID em parede de cobogós"
-              },
-              {
-                imagem: "assets/posers/premio-sebrae-de-jornalismo-01.jpg",
-                titulo: "Prêmio Sebrae de Jornalismo",
-                descricao: "Retrato de Walquíria Meireles sorrindo, com maquiagem vermelha e verde com strass, batom vermelho e roupa verde de paetês, sobre fundo escuro"
-              },
-              {
-                imagem: "assets/posers/premio-sebrae-de-jornalismo-02.jpg",
-                titulo: "Prêmio Sebrae de Jornalismo",
-                descricao: "Walquíria Meireles sorrindo, com vestido verde de paetês, asas de folhas verdes e amarelas e cocar com frutos de guaraná, diante do painel azul do Prêmio Sebrae de Jornalismo"
-              },
-              {
-                imagem: "assets/posers/premio-sebrae-de-jornalismo-03.jpg",
-                titulo: "Prêmio Sebrae de Jornalismo",
-                descricao: "Walquíria Meireles de corpo inteiro, com vestido verde de paetês, asas de folhas verdes e amarelas, cocar de folhas e frutos de guaraná nos ombros, posando diante de um canteiro de plantas"
               }
             ]
           },

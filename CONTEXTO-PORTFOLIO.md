@@ -35,14 +35,14 @@ Transformar o antigo portfólio de UGC em um portfólio artístico para Walquír
 - Menu com links para Sobre, Trabalhos, Formação e Contato. “Trabalhos” leva à seção que mantém o título “Linguagens artísticas”.
 - Seção “Sobre mim” com a apresentação de multiartista, trajetória desde a infância no teatro e atuação na cena desde 2014, além da relação com circo, performance, bastidores e produção.
 - Seção “Linguagens artísticas” com cards clicáveis, nesta ordem: Performance, Teatro e Circo. Cada card leva à página de trabalhos da respectiva linguagem. Cor e moldura de cada card vêm das classes `lang-performance`, `lang-teatro` e `lang-circo` (Performance: forma orgânica que se transforma; Teatro: arco de palco com cortinas que abrem; Circo: foto redonda em anel listrado que gira). A inclinação depende só da posição.
-- Foto do “Sobre mim” em moldura orgânica com bolha terracota atrás, fita, adesivo “multi artista” e estrelinhas. O adesivo “A arte acontece por inteiro” tem holofote animado, palavras carimbadas e selo giratório.
+- Foto do “Sobre mim” em moldura orgânica com bolha terracota atrás, fita, adesivo “multi artista” e estrelinhas. Na seção “Produção & criação”, o antigo adesivo “A arte acontece por inteiro” virou uma frase que gira em volta da foto (ver “Onde paramos (30/11/2026)”).
 - Seção de produção e criação, formação artística, contato e rodapé.
 - A seção “Trabalhos em cena” e os filtros de trabalhos foram removidos da página inicial, conforme solicitado.
 - Contatos:
   - WhatsApp: `(61) 99121-2653`, link para `https://wa.me/5561991212653`.
   - E-mail: `waalmeireles@gmail.com`, link `mailto:` que abre o app de e-mail do visitante.
   - Instagram: `@euwalmeireles`, link para o perfil.
-- A antiga área de formulário foi substituída por uma foto artística com moldura arredondada assimétrica. Cada contato tem um ícone próprio e aparece como item clicável.
+- A antiga área de formulário foi substituída por uma foto artística com moldura arredondada assimétrica. Os três contatos flutuam em volta dela, em triângulo, como selinhos clicáveis com ícone próprio.
 
 ### Página de trabalhos (`linguagem.html`)
 
@@ -65,7 +65,7 @@ Em `assets/`:
 - `walquiria-capa.jpg`: foto da capa.
 - `walquiria-sobre.jpg`: foto da seção “Sobre mim”.
 - `walquiria-contato.jpg`: foto da seção de contato.
-- `walquiria-criacao.jpg`: foto da seção “Produção & criação” (Dentro e fora da cena), em moldura no estilo da foto do contato.
+- `walquiria-criacao.jpg`: foto da seção “Produção & criação”, com a frase “a arte acontece por inteiro” girando em volta.
 - `linguagem-teatro.jpg`: foto do card de Teatro.
 - `linguagem-circo.jpg`: foto do card de Circo.
 - `linguagem-performance.jpg`: foto do card de Performance.
@@ -88,6 +88,20 @@ Na raiz do projeto também ficam:
 6. Confirmar com a usuária os nomes de eventos quando eles não puderem ser identificados com segurança; evitar criar créditos, funções, datas ou contexto não fornecidos.
 7. **Publicação:** o repositório é `https://github.com/waalmeireles/artistico.git` e o endereço final será `https://waalmeireles.github.io/artistico/`. `og:url` e `og:image` já apontam para esse endereço. Publicado em 2026-10-23: GitHub Pages ativo (branch `main`, pasta raiz). Para atualizar, basta commit + `git push`; o site atualiza em 1–2 minutos.
 8. **Melhorias planejadas:** ampliar fotos ao clicar (lightbox), abas Teatro/Circo/Performance em `linguagem.html`, separar o CSS/JS repetido em arquivos compartilhados, ficha dos trabalhos (ano, função, direção, local), vídeos e currículo em PDF.
+
+## Onde paramos (30/11/2026)
+
+Tudo o que está abaixo já foi publicado (último commit: "Contato: WhatsApp, Instagram e e-mail flutuando em volta da foto, em triângulo").
+
+- **Posers:** entraram 3 fotos do **Prêmio Sebrae de Jornalismo**. A pedido dela, elas ficam na **3ª fileira** (logo depois da BodyTech - Colônia de Férias). As demais seguem na ordem de envio.
+- **Encenação realística (Teatro):** entraram mais 3 fotos (`assets/teatro/encenacao-realistica-10.jpg` até `-12.jpg`), no fim da aba. Na foto com quatro gestantes, o texto alternativo fala em "quatro atrizes", porque ela não disse qual delas é ela.
+- **Galeria em `linguagem.html`:** sempre **3 fotos por fileira** no computador e no tablet. Ela não quer 2 por fileira ("a página fica muito grande"). No celular (até 520px) continua o carrossel de deslizar.
+- **"Produção & criação" (Dentro e fora da cena), em `index.html`:** o quadro bordô "A arte acontece por inteiro" e o selo redondo foram **removidos**. No lugar deles fica a foto `assets/walquiria-criacao.jpg`, em moldura arredondada e assimétrica, com a frase "a arte acontece por inteiro ✳" escrita em volta da moldura e girando devagar (SVG `textPath` com `<animate>`). A animação é desligada para quem pede movimento reduzido. Ela aprovou ("perfeito").
+- **Contato ("Bora criar juntos?"):** a foto fica dentro de `.contact-stage`, e os três contatos viram selinhos flutuando em volta dela, em triângulo: WhatsApp em cima à esquerda, Instagram no meio à direita e e-mail embaixo no centro. Eles balançam de leve. No celular aparece só o nome do canal.
+- **Armadilha de CSS:** o script dá a classe `.shine-target` (que tem `position: relative`) a todo `a` e `button`. Elementos com `position: absolute` precisam de um seletor mais específico (como `.contact-links .contact-link` ou `.making-art .making-photo`), senão a posição se perde.
+- **Conversor de fotos:** chamar no próprio PowerShell, com `& .\ferramentas\converter-fotos.ps1 -Saida ... -Base ... -Fotos @(...)`. Com `powershell -File`, a lista de fotos chega quebrada. O script numera a partir de `-01`, então, para continuar uma série que já existe, converter numa pasta temporária e renomear para os números seguintes. **Nunca reaproveitar nomes de arquivo.**
+- **Ver como ficou antes de publicar:** prints com o Edge headless (`msedge.exe --headless=new --screenshot=...`) de uma cópia da página com `<base href>` apontando para o projeto e `.reveal { opacity: 1 }` forçado. O print de celular sai mais largo que um celular de verdade (cerca de 500px).
+- **Depois do push:** o GitHub Pages leva cerca de 1 minuto e guarda a página em cache por 10 minutos. Mandar o link com `?v=N` para ela ver a versão nova.
 
 ## Onde paramos (23/10/2026)
 

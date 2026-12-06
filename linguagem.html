@@ -1292,5 +1292,40 @@
       });
     }
   </script>
+  <!-- Conta a visita no painel da Wal (aba Artístico). Não guarda nada de quem visitou. -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("wal-nao-contar-visita")) return; // o navegador da Wal não conta
+        var chave = "wal-visita:" + location.pathname;
+        if (sessionStorage.getItem(chave)) return; // recarregar não conta duas vezes
+        sessionStorage.setItem(chave, "1");
+      } catch (e) {}
+      var NOMES = [[/instagram|^ig$/i, "Instagram"], [/tiktok/i, "TikTok"], [/google/i, "Google"], [/bing/i, "Bing"],
+        [/facebook|^fb$/i, "Facebook"], [/youtube/i, "YouTube"], [/whatsapp|wa\.me/i, "WhatsApp"],
+        [/linkedin|lnkd/i, "LinkedIn"], [/threads/i, "Threads"], [/^bio$|biosite|linkinbio/i, "Link da bio"]];
+      function traduz(t) { for (var i = 0; i < NOMES.length; i++) if (NOMES[i][0].test(t)) return NOMES[i][1]; return null; }
+      function deOndeVeio() {
+        var p = new URLSearchParams(location.search);
+        var marcado = p.get("utm_source") || p.get("ref") || p.get("origem");
+        if (marcado) return traduz(marcado) || marcado;
+        if (!document.referrer) return "Direto";
+        var ref; try { ref = new URL(document.referrer); } catch (e) { return "Direto"; }
+        if (ref.origin === location.origin) {
+          if (ref.pathname === "/" || ref.pathname === "/index.html") return "Link da bio";
+          if (ref.pathname.indexOf("/ugc") === 0) return "Portfólio UGC";
+          return null; // andou dentro do próprio portfólio artístico
+        }
+        return traduz(ref.hostname) || ref.hostname.replace(/^www\./, "");
+      }
+      var origem = deOndeVeio();
+      if (origem === null || !window.fetch) return;
+      fetch("https://vjfrzlazvsjnbhbugtwu.supabase.co/rest/v1/visitas", {
+        method: "POST", keepalive: true,
+        headers: { "apikey": "sb_publishable_v3B4z1n1D1Ig8dUJLAePMA_b6OjL3GQ", "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ pagina: location.pathname.slice(0, 200), origem: String(origem).slice(0, 100) })
+      }).catch(function () {});
+    })();
+  </script>
 </body>
 </html>

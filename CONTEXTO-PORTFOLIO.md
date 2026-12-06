@@ -89,6 +89,19 @@ Na raiz do projeto também ficam:
 7. **Publicação:** o repositório é `https://github.com/waalmeireles/artistico.git` e o endereço final será `https://waalmeireles.github.io/artistico/`. `og:url` e `og:image` já apontam para esse endereço. Publicado em 2026-10-23: GitHub Pages ativo (branch `main`, pasta raiz). Para atualizar, basta commit + `git push`; o site atualiza em 1–2 minutos.
 8. **Melhorias planejadas:** ampliar fotos ao clicar (lightbox), abas Teatro/Circo/Performance em `linguagem.html`, separar o CSS/JS repetido em arquivos compartilhados, ficha dos trabalhos (ano, função, direção, local), vídeos e currículo em PDF.
 
+## Onde paramos (06/12/2026)
+
+Tudo o que está abaixo já foi publicado.
+
+- **Posers:** entraram 3 fotos da **Confra CNI** (`assets/posers/confra-cni-01.jpg` até `-03.jpg`), no fim do álbum, depois do SID. Figurino: macacão de estampa geométrica, chapéu de triângulos e capacete espelhado. As fotos vieram coladas na conversa (não da pasta `img/`).
+- **Contador de visitas (feito hoje, mais cedo):** `index.html` e `linguagem.html` gravam cada visita na tabela `visitas` do Supabase, com `pagina` começando em `/artistico` (e `?tipo=teatro|circo|performance` na página de trabalhos). Não guarda nada de quem visitou. O painel mostra isso na aba **Artístico**.
+  - Se a Wal disser que "as visitas não aparecem": o login do painel marca o navegador dela com `wal-nao-contar-visita`, e isso vale para **todos** os sites em `waalmeireles.github.io`. As visitas dela mesma não contam. Para testar, abrir o site numa janela anônima ou noutro celular.
+  - Uma visita de teste (`/artistico/teste-claude`) foi gravada sem querer; o painel apaga sozinho as visitas de teste (`eTeste` em `admin/painel.js`).
+- **Link da bio** (repo `waalmeireles/waalmeireles.github.io`, pasta local `C:\Users\wal_m\biosite`, endereço https://waalmeireles.github.io/): a parte **Cupons & links** foi para logo depois da capa (foto, nome e redes), antes do "escolha seu caminho" e dos portfólios. Os cupons continuam vindo do painel (tabela `cupons`).
+- **Painel** (repo `waalmeireles/ugc`, pasta local `C:\Users\wal_m\portfolio`, em `/ugc/admin/`): aba nova **Sites**, no grupo "minha rotina", antes de Pagamentos. É uma lista simples dos sites onde ela costuma ter campanhas: **nome**, **link** e **obs**. Tabela `sites` no Supabase, com RLS (só ela, logada, vê e mexe), criada pelo `sites.sql`. Ela pediu para deixar simples e pedir mais campos depois, se sentir falta.
+  - Sites cadastrados: Playnest, L'Oréal iStar, Yoou Group, Squid, TIM House e Picsart Creators (nomes tirados dos endereços; ela pode trocar no lápis).
+  - O Claude não consegue gravar nessas tabelas (só tem a chave pública). Para criar tabela ou colocar dados, entregar o SQL pronto num bloco de código na resposta, para ela colar em Supabase > SQL Editor > New query > Run. Na primeira vez ela colou o comando do git por engano.
+
 ## Onde paramos (30/11/2026)
 
 Tudo o que está abaixo já foi publicado (último commit: "Contato: WhatsApp, Instagram e e-mail flutuando em volta da foto, em triângulo").

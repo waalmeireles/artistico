@@ -102,6 +102,15 @@ Tudo o que está abaixo já foi publicado.
   - Sites cadastrados: Playnest, L'Oréal iStar, Yoou Group, Squid, TIM House e Picsart Creators (nomes tirados dos endereços; ela pode trocar no lápis).
   - O Claude não consegue gravar nessas tabelas (só tem a chave pública). Para criar tabela ou colocar dados, entregar o SQL pronto num bloco de código na resposta, para ela colar em Supabase > SQL Editor > New query > Run. Na primeira vez ela colou o comando do git por engano.
 
+### Mais tarde, no mesmo dia (06/12/2026), tudo publicado
+
+- **Natal nos três sites** (portfólio artístico, portfólio UGC e link da bio): `js/natal.js` (o mesmo arquivo nos três repos) põe neve, pisca-pisca embaixo do topo, Papai Noel de trenó, duende espiando, gorro, caixinhas de presente, cores vermelho/verde (troca as variáveis de cor do site) e a faixa "Feliz Natal & boas festas!" antes do rodapé (em inglês no UGC, pelo `js/idioma.js`). Tudo é configurado pela linha `<script src="js/natal.js" data-...>` de cada página.
+  - **Some sozinho à meia-noite de 26/12/2026.** Depois disso, pode apagar a linha do script e o `js/natal.js` (e as duas linhas do Natal no `idioma.js`). `?natal=1` mostra a decoração para teste; `?natal=0` esconde.
+  - A versão exata de antes ficou guardada na tag `antes-do-natal-2026` nos três repos.
+  - Ela pediu a frase "Feliz Natal" menor (ficou `clamp(1.1rem,2.4vw,1.55rem)`). No link da bio, o gorro fica na foto (no nome ficava grande demais).
+- **Painel, aba Portfólio:** cartão "Vídeos mais vistos no portfólio" (30 dias ou desde o começo). O `index.html` do UGC grava cada play na tabela `videos_vistos` (play pelo botão ou 3 s de prévia com o mouse; uma vez por vídeo por visita; o navegador da Wal não conta). Tabela criada pelo `videos_vistos.sql`, com RLS (o site só insere).
+- **Link da bio, só no celular (até 699px):** foto e texto lado a lado no topo, redes e "+3 milhões" logo abaixo; cartões de "escolha seu caminho" mais compactos, serviços em etiquetinhas; no contato, só "Bora criar juntos?" (o "vamos conversar?" some só no celular). Ela aprovou ("tá perfeito").
+
 ## Onde paramos (30/11/2026)
 
 Tudo o que está abaixo já foi publicado (último commit: "Contato: WhatsApp, Instagram e e-mail flutuando em volta da foto, em triângulo").
